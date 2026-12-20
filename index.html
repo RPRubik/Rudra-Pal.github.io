@@ -3,184 +3,125 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Rudra Pal | Portfolio</title>
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-    /* Page-Specific Styling for Home */
-    .about { 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      gap: 3rem; 
-      padding: 2rem 1rem; 
-      max-width: 1000px; 
-      margin: 1.5rem auto; 
-      background: white; 
-      border-radius: 12px; 
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
-    }
-    
-    .about img { 
-      width: 250px; 
-      height: 250px; 
-      border-radius: 50%; 
-      object-fit: cover; 
-      border: 4px solid #e8fcc5; 
-      flex-shrink: 0;
-    }
-    
-    .about-text { 
-      max-width: 600px; 
-    }
-    
-    .about-text h2 { 
-      margin-top: 0; 
-      color: #203a43; 
-      font-size: 2rem;
-    }
-    
-    .about-text p { 
-      color: #444; 
-      line-height: 1.6; 
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .connect-info {
-      border-top: 1px solid #eee;
-      padding-top: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .connect-info p {
-      margin: 0.5rem 0;
-      font-size: 1rem;
-      font-weight: 500;
-    }
-
-    .connect-info a {
-      color: #203a43;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    .connect-info a:hover {
-      text-decoration: underline;
-      color: #2c5364;
-    }
-
-    /* --- NEW PROJECTS COLUMN STYLING --- */
-    .projects-container {
-      max-width: 1400px;
-      margin: 0.5rem auto; 
-      padding: 0 0.5rem; 
-    }
-
-    .projects-layout {
-      display: grid;
-      grid-template-columns: 1fr; /* 1 column on mobile */
-      gap: 1rem;
-    }
-
-    .project-category {
-      break-inside: avoid; 
-      page-break-inside: avoid;
-      display: inline-block; 
-      width: 100%;
-      margin-bottom: 1.5rem; 
-      vertical-align: top;
-    }
-
-    .category-title {
-      border-bottom: 2px solid #203a43;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.5rem;
-      color: #203a43;
-    }
-
-    .subcategory-title {
-      font-size: 1.3rem;
-      color: #2c5364;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid #ccc;
-      padding-bottom: 0.3rem;
-    }
-
-    /* Desktop layout: 2 equal columns with a vertical divider */
-    @media (min-width: 1024px) {
-      .projects-layout {
-        grid-template-columns: 1fr 1fr;
-      }
-      .left-column {
-        border-right: 2px solid #e0e0e0;
-        padding-right: 2rem;
-      }
-    }
-
-    /* Mobile layout for the About section */
-    @media (max-width: 768px) { 
-      .about { 
-        flex-direction: column; 
-        text-align: center; 
-        margin: 1rem;
-        padding: 2rem;
-      } 
-      .about img { 
-        width: 180px; 
-        height: 180px; 
-      } 
-    }
-  </style>
+  <title>Rudra Pal | Mechanical & Aerospace Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <header>
-    <h1><a href="index.html">Rudra Pal</a></h1>
-    <nav class="dropdown">
-      <button class="dropbtn">Menu ▾</button>
-      <div class="dropdown-content">
-        <a href="education.html">Education</a>
-        <a href="volunteering.html">Volunteering</a>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Rudra Pal</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+
+      <div class="nav-links" id="primary-nav-links">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="education.html">Education</a>
+        <a class="nav-link" href="volunteering.html">Volunteering</a>
       </div>
     </nav>
   </header>
 
-  <section class="about">
-    <div class="profile-img-wrapper">
-      <img src="images/Rudra.jpg" alt="Rudra Pal Profile Picture">
-    </div>
-    
-    <div class="about-text">
-      <h2>About Me</h2>
-      <p>
-        Hi! I’m Rudra Pal, a mechanical and aerospace engineering student with a passion for robotics, innovation, and building systems that bring ideas to life.
-      </p>
+  <main>
+    <!-- BENTO HERO -->
+    <section class="hero-bento" aria-label="About Rudra Pal">
+      <div class="bento-card hero-main" data-reveal>
+        <div class="profile-frame">
+          <img src="images/Rudra.jpg" alt="Rudra Pal Profile Picture"/>
+        </div>
 
-      <div class="connect-info">
-        <p><strong>Email:</strong> <a href="mailto:rudrashantanupal@gmail.com">rudrashantanupal@gmail.com</a></p>
-        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rudra-pal" target="_blank">linkedin.com/in/rudra-pal</a></p>
+        <div class="hero-copy">
+          <span class="eyebrow">Mechanical &amp; Aerospace Engineering &bull; RPI '28</span>
+          <h1>Rudra Pal</h1>
+          <p>
+            Hi! I’m Rudra Pal, a mechanical and aerospace engineering student with a passion for robotics, innovation, and building systems that bring ideas to life.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:rudrashantanupal@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email Me
+            </a>
+            <a class="btn btn-soft" href="https://www.linkedin.com/in/rudrapa" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <section id="projects" class="projects-container">
-    <div class="projects-layout">
-      
-      <div class="left-column">
-        
-        <div class="project-category">
-          <h2 class="category-title">Projects</h2>
+      <aside class="bento-card hero-side" data-reveal data-delay="90">
+        <div>
+          <span class="eyebrow">Quick Specs</span>
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="spec-label">Focus</span>
+              <span class="spec-value">Robotics &amp; Flight Systems</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">CAD &amp; Sim</span>
+              <span class="spec-value">Siemens NX &bull; FEA</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Controls</span>
+              <span class="spec-value">ROS &bull; C++ &bull; Embedded</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Teams</span>
+              <span class="spec-value">Vayu &bull; AIAA DBF &bull; VEX</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
 
-          <h3 class="subcategory-title">Internships</h3>
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>Vayu Robotics</h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
+    <!-- PROJECTS SECTION -->
+    <section id="projects" aria-label="Engineering Projects">
+      <div class="section-header" data-reveal>
+        <div>
+          <span class="eyebrow">Engineering Archive</span>
+          <h2 class="section-title">Selected Projects</h2>
+        </div>
+        <span class="count-badge" id="project-count">8 PROJECTS</span>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by category" data-reveal>
+        <button class="filter-pill active" type="button" data-filter="all">All</button>
+        <button class="filter-pill" type="button" data-filter="internships">Internships</button>
+        <button class="filter-pill" type="button" data-filter="dbf">AIAA DBF (RPI)</button>
+        <button class="filter-pill" type="button" data-filter="vex">VEX Robotics</button>
+      </div>
+
+      <!-- Unified Responsive Card Grid -->
+      <div class="projects-grid">
+
+        <!-- 1. VAYU ROBOTICS -->
+        <article class="project-card" tabindex="0" role="button" data-category="internships" data-label="Internship Case Study" data-reveal>
+          <div class="card-media">
+            <img src="images/vayu_dog.jpg" alt="Unitree Go2 with Vayu Sense compute and camera stack"/>
+            <span class="card-category-badge">Internship</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Vayu Robotics</h3>
+            <p class="card-summary">Architected the hardware-software bridge and ROS Pure Pursuit pipeline enabling calibration-only autonomous navigation on Unitree Go2 and Humanoid platforms.</p>
+            <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
+          </div>
+
+          <template class="case-study-template">
             <div class="case-study-card">
+              <figure class="drawer-hero">
+                <img src="images/vayu_dog.jpg" alt="Vayu Dog Outdoor"/>
+                <figcaption>Unitree Go2 with Custom Compute &amp; Sensor Stack testing outdoor</figcaption>
+              </figure>
+
               <div class="top-row">
                 <div class="quadrant">
                   <h4>Objective: Model Generalizability</h4>
@@ -202,7 +143,7 @@
                 <h4>Integration Methodology</h4>
                 <div class="timeline">
                   <div class="iteration">
-                    <b>Phase 1: Low-Level Control & Hardware</b>
+                    <b>Phase 1: Low-Level Control &amp; Hardware</b>
                     <span>I began by reverse-engineering the Unitree API to understand how to programmatically command velocity and yaw vectors. Simultaneously, I designed and fabricated a custom mounting solution to affix the Vayu Sense compute unit and camera array to the robot's back, solving for vibration isolation and ensuring the camera extrinsics remained static relative to the robot frame.</span>
                   </div>
                   <div class="iteration">
@@ -229,36 +170,42 @@
                 <h4>Project Gallery</h4>
                 <div class="gallery-grid">
                   <figure>
-                    <img src="images/vayu_dog.jpg" alt="Vayu Dog Outdoor">
-                    <figcaption>Unitree Go2 with Custom Compute & Sensor Stack testing outdoor</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="images/vayu_dog_front.jpg" alt="Vayu Dog Front">
+                    <img src="images/vayu_dog_front.jpg" alt="Vayu Dog Front"/>
                     <figcaption>Front View: Vayu Sense Camera Array</figcaption>
                   </figure>
                 </div>
               </div>
             </div>
-          </details>
+          </template>
+        </article>
 
-          <h3 class="subcategory-title">AIAA Design Build Fly (RPI)</h3>
+        <!-- 2. FLIGHT DATA RECORDER / BLACK BOX -->
+        <article class="project-card" tabindex="0" role="button" data-category="dbf" data-label="AIAA Design Build Fly" data-reveal data-delay="60">
+          <div class="card-media">
+            <img src="images/Black Box/final_unit.png" alt="Flight Data Recorder final unit setup for flight"/>
+            <span class="card-category-badge">AIAA DBF</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Flight Data Recorder / Black Box</h3>
+            <p class="card-summary">Crash-survivable ESP32 telemetry recorder miniaturized by 60% in CAD to validate empirical flight data against theoretical aerodynamics.</p>
+            <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
+          </div>
 
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>Flight Data Recorder / Black Box</h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
+          <template class="case-study-template">
             <div class="case-study-card">
+              <figure class="drawer-hero">
+                <img src="images/Black Box/final_unit.png" alt="Final Unit"/>
+                <figcaption><strong>Iteration 4:</strong> Setup for Flight</figcaption>
+              </figure>
+
               <div class="top-row">
                 <div class="quadrant">
-                  <h4>Objective & Motivation</h4>
+                  <h4>Objective &amp; Motivation</h4>
                   <p>During the development of our Competition RC aircraft, the team relied on a proprietary aerodynamic model to predict flight characteristics. Theoretical models often diverge from real-world physics; therefore, we required an onboard system to capture high-fidelity telemetry.</p>
                   <p>The goal was to validate theoretical performance against physical data to refine the airframe for the AIAA national competition.</p>
                 </div>
                 <div class="quadrant">
-                  <h4>Requirements & Constraints</h4>
+                  <h4>Requirements &amp; Constraints</h4>
                   <p>The system was initiated with undefined sensor hardware, requiring a flexible design to accommodate various data types:</p>
                   <ul>
                     <li><strong>Spatial Constraints:</strong> Initial size estimate of 120 x 60 mm based on available fuselage volume.</li>
@@ -277,7 +224,7 @@
                     <span>Developed a baseline configuration using a standard flight controller and dual-sensor AoA system. This version was deployed on a secondary test aircraft to validate sensor synchronization and code stability without risking the primary competition airframe.</span>
                   </div>
                   <div class="iteration">
-                    <b>Iteration 2: Multi-Stream Expansion & Survival</b>
+                    <b>Iteration 2: Multi-Stream Expansion &amp; Survival</b>
                     <span>Expanded the system architecture by integrating an Arduino to handle new data streams: throttle input, voltage, and current. This version featured a second SD card storing data from the new sensors and was tested on the initial competition prototype. Following a stall-induced crash, the "Black Box" survived, providing the first set of post-mortem data that proved the value of the ruggedized housing.</span>
                   </div>
                   <div class="iteration">
@@ -285,7 +232,7 @@
                     <span>To overcome the memory and processing limitations of the Arduino, we transitioned the system to an ESP32 microcontroller. This allowed for higher-speed logging and the integration of a GPS module and a pitot-static tube for real-time airspeed measurement. This pivot was essential for handling the simultaneous high-speed logging and wireless telemetry offloading required by the final mission profile.</span>
                   </div>
                   <div class="iteration">
-                    <b>Iteration 4: Mechanical Miniaturization & Accessibility</b>
+                    <b>Iteration 4: Mechanical Miniaturization &amp; Accessibility</b>
                     <span>Driven by a new, more compact airframe chassis, I redesigned the mechanical housing to drastically reduce its footprint to 40 x 70 mm—a 60% reduction in area. This Iteration introduced a "dual-face" opening lid to improve internal access and implemented quick-connect plugs for external sensors, significantly reducing assembly time and field-service complexity. I utilized 3D vertical stacking in CAD to maximize internal real estate while maintaining structural integrity.</span>
                   </div>
                 </div>
@@ -293,61 +240,69 @@
 
               <div class="results-highlight">
                 <h4>Result Highlights</h4>
-                <p>All data that resulted from this box matched very close to values caluclated by hand. </p>
+                <p>All data that resulted from this box matched very close to values calculated by hand.</p>
                 <p>Analysis of this data pinpointed specific aerodynamic discrepancies, leading to critical adjustments in our proprietary flight model. These refinements directly optimized stability and performance, ultimately securing the team's design proposal a rank of <strong>25 in the global ranking</strong>.</p>
               </div>
 
               <div class="project-gallery">
-                <h4>Project Gallery: Iteration & Documentation</h4>
+                <h4>Project Gallery: Iteration &amp; Documentation</h4>
                 <div class="gallery-grid">
                   <figure>
-                    <img src="images/Black Box/concept_sketch.png" alt="Concept Sketch">
+                    <img src="images/Black Box/concept_sketch.png" alt="Concept Sketch"/>
                     <figcaption>Initial Concept Sketch</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/Black Box/additonal parts.webp" alt="CAD Stack">
+                    <img src="images/Black Box/additonal parts.webp" alt="CAD Stack"/>
                     <figcaption><strong>Iteration 3:</strong> CAD Vertical Stacking</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/Black Box/assembled image 1.png" alt="Wiring V1">
+                    <img src="images/Black Box/assembled image 1.png" alt="Wiring V1"/>
                     <figcaption><strong>Iteration 2:</strong> Internal wiring</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/Black Box/open black box.png" alt="Wiring V2">
+                    <img src="images/Black Box/open black box.png" alt="Wiring V2"/>
                     <figcaption><strong>Iteration 4:</strong> Internal wiring</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/Black Box/crash_test.png" alt="Crash Test">
+                    <img src="images/Black Box/crash_test.png" alt="Crash Test"/>
                     <figcaption>Crash Survival Verification</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="images//Black Box/final_unit.png" alt="Final Unit">
-                    <figcaption><strong>Iteration 4:</strong> Setup for Flight</figcaption>
                   </figure>
                 </div>
               </div>
             </div>
-          </details>
+          </template>
+        </article>
 
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>Dual Angle of Attack (AoA) Sensor</h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
+        <!-- 3. DUAL ANGLE OF ATTACK SENSOR -->
+        <article class="project-card" tabindex="0" role="button" data-category="dbf" data-label="AIAA Design Build Fly" data-reveal data-delay="120">
+          <div class="card-media">
+            <img src="images/AoA/AOA on boom.png" alt="Dual Angle of Attack sensor mounted on aircraft boom"/>
+            <span class="card-category-badge">AIAA DBF</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Dual Angle of Attack (AoA) Sensor</h3>
+            <p class="card-summary">Mass-balanced, Hall-effect vane sensor achieving &plusmn;0.5&deg; precision—the first dual-AoA flight instrumentation in team history.</p>
+            <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
+          </div>
+
+          <template class="case-study-template">
             <div class="case-study-card">
+              <figure class="drawer-hero">
+                <img src="images/AoA/AOA on boom.png" alt="Mounted on Plane"/>
+                <figcaption><strong>Iteration 3.2:</strong> Mounted and tested on Plane</figcaption>
+              </figure>
+
               <div class="top-row">
                 <div class="quadrant">
-                  <h4>Objective & Motivation</h4>
+                  <h4>Objective &amp; Motivation</h4>
                   <p><strong>Current State:</strong> Zero onboard AoA instrumentation, leading to a reliance on theoretical models rather than real-time empirical data.</p>
                   <p><strong>Technical Constraint:</strong> Commercial sensors were either too expensive for the team or lacked the specialized specs needed for our flight conditions.</p>
-                  <p><strong>Design Objective:</strong> Establish a new standard for onboard data collection by achieving ≤1% measurement error through a frictionless sensing architecture.</p>
+                  <p><strong>Design Objective:</strong> Establish a new standard for onboard data collection by achieving &le;1% measurement error through a frictionless sensing architecture.</p>
                 </div>
                 <div class="quadrant">
                   <h4>Technical Process</h4>
                   <ul>
-                    <li><strong>Research & Design:</strong> I started by analyzing different implementations of Angle of Attack designs of commercial and military aircraft. This research informed the decision to use a vane-style sensor to ensure alignment with the relative wind.</li>
+                    <li><strong>Research &amp; Design:</strong> I started by analyzing different implementations of Angle of Attack designs of commercial and military aircraft. This research informed the decision to use a vane-style sensor to ensure alignment with the relative wind.</li>
                     <li><strong>Prototyping:</strong> Initial prototypes were 3D printed to test the fitment of Hall Effect sensors and magnets. These early versions focused on proof-of-concept of rotation and accuracy rather than aerodynamic efficiency.</li>
                     <li><strong>Final V1.0 Implementation:</strong> Version 1.0 transitioned to an assembly utilizing stainless steel ball bearings with a 3D printed shaft and wing. This reduced mechanical resistance and friction, allowing the vane to react to even the slightest changes in pitch.</li>
                   </ul>
@@ -362,8 +317,8 @@
                     <span>We pivoted from a curved design to a simplified wedge-shaped wing because our calculations showed it had a lower moment, leading to much more accurate data. This geometry provided predictable aerodynamic behavior and was significantly easier to manufacture via 3D printing. Additionally, the flat surfaces made it easier to calculate and locate the initial CoG for the assembly.</span>
                   </div>
                   <div class="iteration">
-                    <b>Iteration 2: Mass Balancing & The Counter-Boom</b>
-                    <span>To ensure the sensor was only manipulated by the resultant wind, I added a counter-balancing boom on the opposite side of the pivot. The goal was to move the CoG to the absolute center of rotation. This resulted in a perfectly balanced sensor where gravity or centripetal forces during flight maneuvers wouldn't create "false" readings, ensuring the vane tracks the wind vector with ≤ 1° of error.</span>
+                    <b>Iteration 2: Mass Balancing &amp; The Counter-Boom</b>
+                    <span>To ensure the sensor was only manipulated by the resultant wind, I added a counter-balancing boom on the opposite side of the pivot. The goal was to move the CoG to the absolute center of rotation. This resulted in a perfectly balanced sensor where gravity or centripetal forces during flight maneuvers wouldn't create "false" readings, ensuring the vane tracks the wind vector with &le; 1&deg; of error.</span>
                   </div>
                   <div class="iteration">
                     <b>Iteration 3: Isolating Relative Wind (Work in Progress)</b>
@@ -374,66 +329,74 @@
 
               <div class="results-highlight">
                 <h4>Result Highlights</h4>
-                <p>This project successfully produced the <strong>first dual-AoA sensor configuration in team history</strong>. By utilizing high-precision bearings and balanced geometry, the system achieved a tolerance of <strong>± 0.5°</strong>.</p>
+                <p>This project successfully produced the <strong>first dual-AoA sensor configuration in team history</strong>. By utilizing high-precision bearings and balanced geometry, the system achieved a tolerance of <strong>&plusmn; 0.5&deg;</strong>.</p>
                 <p>Data captured from the most recent working iteration has been instrumental in refining our aerodynamic flight model, providing the team with a level of telemetry precision previously unavailable.</p>
               </div>
 
               <div class="project-gallery">
-                <h4>Project Gallery: Sensor Evolution & Testing</h4>
+                <h4>Project Gallery: Sensor Evolution &amp; Testing</h4>
                 <div class="gallery-grid">
                   <figure>
-                    <img src="images/AoA/Screenshot 2025-09-12 142156.png" alt="V1 CAD">
+                    <img src="images/AoA/Screenshot 2025-09-12 142156.png" alt="V1 CAD"/>
                     <figcaption><strong>Iteration 1:</strong> CAD with symmetric curved design</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/image.png" alt="Data Graph">
+                    <img src="images/AoA/image.png" alt="Data Graph"/>
                     <figcaption><strong>Iteration 1:</strong> Graph of Data from AoA</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/WEDGE SHAPE.png" alt="Wedge Shape">
+                    <img src="images/AoA/WEDGE SHAPE.png" alt="Wedge Shape"/>
                     <figcaption><strong>Iteration 1:</strong> AoA with Wedge Shape Wing</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/AOA WITH Boom.png" alt="Counter Boom">
+                    <img src="images/AoA/AOA WITH Boom.png" alt="Counter Boom"/>
                     <figcaption><strong>Iteration 2:</strong> AoA with Counter Balancing Boom</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/AoA wing Tip.png" alt="Physical Parts">
+                    <img src="images/AoA/AoA wing Tip.png" alt="Physical Parts"/>
                     <figcaption><strong>Iteration 2:</strong> Dual AoA Flight Test</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/boom aoa v1.png" alt="Under Wing">
+                    <img src="images/AoA/boom aoa v1.png" alt="Under Wing"/>
                     <figcaption><strong>Iteration 3.1:</strong> Under Wing AoA Prototype #1</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/boom aoa v2.png" alt="Mounted">
+                    <img src="images/AoA/boom aoa v2.png" alt="Mounted"/>
                     <figcaption><strong>Iteration 3.2:</strong> Under Wing AoA Prototype #2</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/Boom_Dual_AOA.png" alt="Ready to Mount">
+                    <img src="images/AoA/Boom_Dual_AOA.png" alt="Ready to Mount"/>
                     <figcaption><strong>Iteration 3.2:</strong> Printed and ready to mount</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/AoA/AOA on boom.png" alt="Ready to Mount">
-                    <figcaption><strong>Iteration 3.2:</strong> Mounted and tested on Plane</figcaption>
-                  </figure> 
-                  <figure>
-                    <img src="images/AoA/Crash flight data.webp" alt="Mounted">
+                    <img src="images/AoA/Crash flight data.webp" alt="Crash Flight Data"/>
                     <figcaption><strong>Iteration 3.2:</strong> Flight Data of Plane Recovered From Crash</figcaption>
                   </figure>
                 </div>
               </div>
             </div>
-          </details>
+          </template>
+        </article>
 
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>Flight Test Thrust Stand (WIP)</h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
+        <!-- 4. FLIGHT TEST THRUST STAND -->
+        <article class="project-card" tabindex="0" role="button" data-category="dbf" data-label="AIAA Design Build Fly" data-reveal>
+          <div class="card-media">
+            <img src="images/Carbon.png" alt="Nylon Carbon Fiber printed thrust stand assembly"/>
+            <span class="card-category-badge">AIAA DBF &bull; WIP</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Flight Test Thrust Stand (WIP)</h3>
+            <p class="card-summary">Nylon carbon-fiber propulsion test rig isolating static thrust, torque, and RPM to empirically benchmark motor and propeller combinations.</p>
+            <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
+          </div>
+
+          <template class="case-study-template">
             <div class="case-study-card">
+              <figure class="drawer-hero">
+                <img src="images/Carbon.png" alt="Carbon Fiber Print"/>
+                <figcaption><strong>Iteration 1:</strong> Print With Nylon Carbon Fiber Composite</figcaption>
+              </figure>
+
               <div class="top-row">
                 <div class="quadrant">
                   <h4>Objective</h4>
@@ -463,134 +426,38 @@
                 <h4>Project Gallery: Initial CAD and Prototypes</h4>
                 <div class="gallery-grid">
                   <figure>
-                    <img src="images/Screenshot 2026-01-31 165118.png" alt="CAD">
+                    <img src="images/Screenshot 2026-01-31 165118.png" alt="CAD"/>
                     <figcaption><strong>Iteration 1:</strong> Initial CAD</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/Intital test Fit ABS.png" alt="PETG Print">
+                    <img src="images/Intital test Fit ABS.png" alt="PETG Print"/>
                     <figcaption><strong>Iteration 1:</strong> Test Print With PETG and Electronics</figcaption>
                   </figure>
-                  <figure>
-                    <img src="images/Carbon.png" alt="Carbon Fiber Print">
-                    <figcaption><strong>Iteration 1:</strong> Print With Nylon Carbon Fiber Composite</figcaption>
-                  </figure>
                 </div>
               </div>
             </div>
-          </details>
+          </template>
+        </article>
 
-          <h3 class="subcategory-title">Personal Projects</h3>
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>Variable Pitch Propeller (Work in Progress)</h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
+        <!-- 5. VEX 2024-2025 -->
+        <article class="project-card" tabindex="0" role="button" data-category="vex" data-label="VEX Robotics Competition" data-reveal data-delay="60">
+          <div class="card-media">
+            <img src="images/High_Climb.jpg" alt="2024-2025 High Stakes World Championships Robot"/>
+            <span class="card-category-badge">VEX 24–25</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">High Stakes Competition Robot</h3>
+            <p class="card-summary">480 RPM drivetrain with dead-wheel odometry, 50Hz vision tracking, stack-based color sorting, and World Championships Innovate Award.</p>
+            <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
+          </div>
+
+          <template class="case-study-template">
             <div class="case-study-card">
-              <div class="top-row">
-                <div class="quadrant">
-                  <h4>Objective</h4>
-                  <p>To develop a "Constant Speed Propeller" mechanism for RC aircraft capable of adjusting blade pitch from -90° to 90°.</p>
-                  <p><strong>Design Constraints:</strong></p>
-                  <ul>
-                    <li><strong>CAD Workflow:</strong> All mechanical modeling must be executed in <strong>Siemens NX</strong> to utilize advanced surfacing capabilities.</li>
-                    <li><strong>Form Factor:</strong> The assembly must fit within a standard RC aircraft cowling to remain practical for flight.</li>
-                  </ul>
-                </div>
-                <div class="quadrant">
-                  <h4>The Engineering Challenge</h4>
-                  <p>The primary design constraint is the <strong>transfer of actuation force</strong> from a stationary servo to a high-RPM rotating propeller hub.</p>
-                  <p>The mechanism must decouple the linear actuation axis from the rotational axis without introducing excessive vibration or friction, all while fitting within a standard aircraft cowling.</p>
-                </div>
-              </div>
+              <figure class="drawer-hero">
+                <img src="images/High_Climb.jpg" alt="High Stakes World"/>
+                <figcaption><strong>2024–2025</strong> High Stakes World Championships Robot</figcaption>
+              </figure>
 
-              <div class="full-width-section">
-                <h4>Feasibility Analysis & Ideation</h4>
-                <div class="timeline">
-                  <div class="iteration">
-                    <b>Constraint Analysis (Rejected Concepts)</b>
-                    <span>I evaluated a hollow-shaft design (helicopter style) but rejected it because standard brushless motor shafts lack the diameter for internal linkages. I also ruled out a "Double Ratchet" mechanism because it prevents active braking, which reduces maneuverability.</span>
-                  </div>
-                  <div class="iteration">
-                    <b>Alternative Concept: Compliant Actuation</b>
-                    <span>Investigated a compliant mechanism approach where the propeller is cast from flexible material with an embedded tension wire. Pulling the internal wire would torsionally twist the blade to change the angle of attack, eliminating the need for complex bearings.</span>
-                  </div>
-                  <div class="iteration">
-                    <b>Selected Architecture (External Swashplate)</b>
-                    <span>I am currently moving forward with an external linkage system inspired by swerve-drive modules. This utilizes a non-rotating "Swashplate" ring driven by a servo to transmit linear motion to the rotating blade grips via a bearing interface.</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="results-highlight">
-                <h4>Current Status</h4>
-                <p><strong>Phase:</strong> Component Sourcing & CAD Ideation.</p>
-                <p>I have procured the ESC, motor, and control electronics. I am currently ideating the CAM setup in Siemens NX to solve the interference issues between the stationary swashplate and the rotating shaft.</p>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <div class="right-column">
-        
-        <div class="project-category">
-          <h2 class="category-title">Vex Robotics Competition</h2>
-          
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>Vex Robotics Gallery</h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
-            <div class="case-study-card">
-              <div class="gallery-grid">
-                <figure>
-                  <img src="images/High_Climb.jpg" alt="High Stakes World">
-                  <figcaption><strong>2024-2025</strong> High Stakes World Championships Robot</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/Screenshot 2026-02-05 193218.png" alt="State CAD">
-                  <figcaption><strong>2024-2025:</strong> State Championships Robot CAD</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/vex_thumb2.png" alt="High Stakes Regional">
-                  <figcaption><strong>2024-2025</strong> High Stakes Regional Championships Robot</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/vex_thumb.png" alt="Over Under World">
-                  <figcaption><strong>2023-2024:</strong> Over Under World Championships Robot</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/Screenshot 2026-02-05 183240.png" alt="Over Under Regional">
-                  <figcaption><strong>2023-2024</strong> Over Under Regional Championships Robot</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/Screenshot 2026-02-05 195314.png" alt="Spin Up World">
-                  <figcaption><strong>2022-2023:</strong> Spin Up World Championships Robot</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/Screenshot 2026-02-05 195221.png" alt="Spin Up State">
-                  <figcaption><strong>2022-2023</strong> Spin Up State Championships Robot</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/Screenshot 2026-02-05 195939.png" alt="Tipping Point">
-                  <figcaption><strong>2021-2022:</strong> Tipping Point Regional Championships Robot</figcaption>
-                </figure>
-              </div>
-            </div>
-          </details>
-
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>2024 - 2025 Competition Robot </h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
-            <div class="case-study-card">
               <div class="top-row">
                 <div class="quadrant">
                   <h4>Game Challenge: High Stakes</h4>
@@ -598,7 +465,7 @@
                   <p><strong>Engineering Constraints:</strong></p>
                   <ul>
                     <li><strong>Cycle Time:</strong> Required &lt;2 second acquisition-to-score time to outpace defensive opponents.</li>
-                    <li><strong>Precision:</strong> Scoring on neutral Wall Stakes required ± 1cm accuracy at extended reach/height.</li>
+                    <li><strong>Precision:</strong> Scoring on neutral Wall Stakes required &plusmn; 1cm accuracy at extended reach/height.</li>
                     <li><strong>Agility:</strong> The open-field layout necessitated a drivetrain capable of instantaneous vector changes to evade defense while having high speed and torque.</li>
                   </ul>
                 </div>
@@ -631,31 +498,31 @@
                     <span>To score on the vertical goals from any chassis orientation, I engineered a 2-bar linkage arm mounted that turns the goal to our desired angle. The end-effector utilizes a friction-based grabber with a passive over-center locking mechanism, allowing the robot to manipulate heavy mobile goals without continuous pneumatics power consumption and makes it extremely hard to steal from our robot.</span>
                   </div>
                   <div class="iteration">
-                    <b>High-Speed Differential Drivetrain & Odometry Integration</b>
+                    <b>High-Speed Differential Drivetrain &amp; Odometry Integration</b>
                     <span>Designed a 6-motor tank drive geared for high speed (480 RPM). To solve the position-loss issues common in high-speed skid-steer systems, I designed and integrated custom "dead-wheel" odometry modules. These spring-loaded, non-driven wheels maintain constant ground contact to measure true displacement, decoupling wheel slip from the robot's localization data.</span>
                   </div>
                 </div>
 
-                <h4>Control Theory & Automation</h4>
+                <h4>Control Theory &amp; Automation</h4>
                 <div class="timeline">
                   <div class="iteration">
                     <b>Stack-Based Color Sorting Algorithm</b>
                     <span>To filter opponent game objects during rapid intake sequences, I implemented a custom <strong>Stack Data Structure</strong> to track the state of rings inside the mechanism:
                       <ul>
                         <li><strong>Push Operation:</strong> When the Color Sensor detects an entry event, the object's color signature and encoder timestamp are pushed onto the software stack.</li>
-                        <li><strong>Pop & Filter:</strong> As the ring travels up the intake a second Color Sensor, the system pops the top data object. If the popped value flags as an "Opponent Color," the intake executes a precise 100ms reverse pulse to eject that specific ring while retaining valid objects.</li>
+                        <li><strong>Pop &amp; Filter:</strong> As the ring travels up the intake a second Color Sensor, the system pops the top data object. If the popped value flags as an "Opponent Color," the intake executes a precise 100ms reverse pulse to eject that specific ring while retaining valid objects.</li>
                       </ul>
                     </span>
                   </div>
                   <div class="iteration">
-                    <b>Computer Vision & Closed-Loop Tracking</b>
+                    <b>Computer Vision &amp; Closed-Loop Tracking</b>
                     <span>Developed a "Continuous Motion" algorithm using an onboard vision sensor. The system identifies colored game objects at 50Hz, calculating the object's centroid relative to the robot. A PID loop then dynamically adjusts the drivetrain's heading and intake velocity, allowing the robot to acquire targets without stopping.</span>
                   </div>
                 </div>
               </div>
 
               <div class="results-highlight">
-                <h4>Verification & Validation</h4>
+                <h4>Verification &amp; Validation</h4>
                 <p>The final system ("Bot 4") was validated through competition performance:</p>
                 <ul>
                   <li><strong>Reliability:</strong> The Variable Compliance Intake achieved a 99% successful acquisition rate in stress testing.</li>
@@ -663,17 +530,43 @@
                   <li><strong>Performance:</strong> The autonomous routines consistently scored maximum Win Points, qualifying the team for the State Championship.</li>
                 </ul>
               </div>
-            </div>
-          </details>
 
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>2023 - 2024 Competition Robot </h3>
-                <span class="view-more">View Details ▾</span>
+              <div class="project-gallery">
+                <h4>Project Gallery: 2024–2025 Builds &amp; CAD</h4>
+                <div class="gallery-grid">
+                  <figure>
+                    <img src="images/Screenshot 2026-02-05 193218.png" alt="State CAD"/>
+                    <figcaption><strong>2024–2025:</strong> State Championships Robot CAD</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/vex_thumb2.png" alt="High Stakes Regional"/>
+                    <figcaption><strong>2024–2025</strong> High Stakes Regional Championships Robot</figcaption>
+                  </figure>
+                </div>
               </div>
-            </summary>
+            </div>
+          </template>
+        </article>
+
+        <!-- 6. VEX 2023-2024 -->
+        <article class="project-card" tabindex="0" role="button" data-category="vex" data-label="VEX Robotics Competition" data-reveal data-delay="120">
+          <div class="card-media">
+            <img src="images/vex_thumb.png" alt="2023-2024 Over Under World Championships Robot"/>
+            <span class="card-category-badge">VEX 23–24</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Over Under Competition Robot</h3>
+            <p class="card-summary">77W hybrid-motor drivetrain, Monte Carlo Localization &amp; Pure Pursuit autonomy, and World Championships Semi-Finalist &amp; Amaze Award.</p>
+            <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
+          </div>
+
+          <template class="case-study-template">
             <div class="case-study-card">
+              <figure class="drawer-hero">
+                <img src="images/vex_thumb.png" alt="Over Under World"/>
+                <figcaption><strong>2023–2024</strong> Over Under World Championships Robot</figcaption>
+              </figure>
+
               <div class="top-row">
                 <div class="quadrant">
                   <h4>Game Challenge: Over Under</h4>
@@ -704,7 +597,7 @@
                     <span>To maximize pushing power while maintaining speed, I designed a custom gearbox combining dissimilar motors:
                       <ul>
                         <li><strong>Architecture:</strong> Fused six 11W motors with two 5.5W motors (Total 77W) driving a 450 RPM geartrain on 3.25" wheels.</li>
-                        <li><strong>Packaging:</strong> utilized a custom "stacked" mounting configuration to fit the extra motors within the chassis rails without widening the wheel track, ensuring the robot could still fit through the "alley" under the goal.</li>
+                        <li><strong>Packaging:</strong> Utilized a custom "stacked" mounting configuration to fit the extra motors within the chassis rails without widening the wheel track, ensuring the robot could still fit through the "alley" under the goal.</li>
                       </ul>
                     </span>
                   </div>
@@ -713,19 +606,19 @@
                     <span>Engineered a compact catapult driven by a 36:12 high-speed gear ratio. Unlike flywheels which induce backspin, this mechanism strikes the Triball with a flat paddle equipped with "cut flex wheels" to absorb impact shock. This produced a knuckleball-effect trajectory, allowing us to bowl Triballs under the opposing alliance's barrier with high precision.</span>
                   </div>
                   <div class="iteration">
-                    <b>Pneumatic Elevation & Active Balancing</b>
-                    <span>Designed a "C-Tier or Level 3" elevation system using only pneumatic pistons. To compensate for variable air pressure late in matches, As the Bar to climb on was a circle we needed to have our CG be perfectly in line with the center of the Circle. I created a IMU and Wing Balance system that deployed pneumatics based "wings" that flapped at the back of the robot to add a stabilizing moment to balance the robot while climbing climb.</span>
+                    <b>Pneumatic Elevation &amp; Active Balancing</b>
+                    <span>Designed a "C-Tier or Level 3" elevation system using only pneumatic pistons. To compensate for variable air pressure late in matches, as the bar to climb on was a circle we needed to have our CG be perfectly in line with the center of the circle. I created an IMU and Wing Balance system that deployed pneumatics-based "wings" that flapped at the back of the robot to add a stabilizing moment to balance the robot while climbing.</span>
                   </div>
                 </div>
 
-                <h4>Control Theory & Automation</h4>
+                <h4>Control Theory &amp; Automation</h4>
                 <div class="timeline">
                   <div class="iteration">
                     <b>LIDAR-Based Drift Elimination (Absolute Positioning)</b>
                     <span>Standard dead-wheel odometry accumulates positional error (drift) over time due to carpet friction and defense. To resolve this, I developed a re-localization routine using distance sensors:
                       <ul>
                         <li><strong>Sensor Fusion:</strong> The algorithm fuses data from relative encoders with absolute distance measurements from the field perimeter.</li>
-                        <li><strong>Coordinate Reset:</strong> By detecting known field landmarks (walls/corners), the robot "resets" its (x,y,θ) coordinate system mid-match, eliminating accumulated error to ensure the robot is exactly where the code thinks it is.</li>
+                        <li><strong>Coordinate Reset:</strong> By detecting known field landmarks (walls/corners), the robot "resets" its (x,y,&theta;) coordinate system mid-match, eliminating accumulated error to ensure the robot is exactly where the code thinks it is.</li>
                       </ul>
                     </span>
                   </div>
@@ -737,25 +630,47 @@
               </div>
 
               <div class="results-highlight">
-                <h4>Verification & Validation</h4>
+                <h4>Verification &amp; Validation</h4>
                 <p>Validated through regional and signature event performance:</p>
                 <ul>
                   <li><strong>Reliability:</strong> The 77W drivetrain successfully passed "burnout stress tests," running continuous defensive drills for 3 minutes without tripping thermal protection limits.</li>
                   <li><strong>Performance:</strong> Achieved a Combined Skills score of 319, ranking in the top percentiles globally.</li>
-                  <li><strong>Awards:</strong> Won Design Award at the Norcal Signature Event and reached the Semi Finals and won the Amaze Award at the world championships.</li>
+                  <li><strong>Awards:</strong> Won Design Award at the NorCal Signature Event and reached the Semi Finals and won the Amaze Award at the World Championships.</li>
                 </ul>
               </div>
-            </div>
-          </details>
 
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>2022 - 2023 Competition Robot </h3>
-                <span class="view-more">View Details ▾</span>
+              <div class="project-gallery">
+                <h4>Project Gallery: 2023–2024 Builds</h4>
+                <div class="gallery-grid">
+                  <figure>
+                    <img src="images/Screenshot 2026-02-05 183240.png" alt="Over Under Regional"/>
+                    <figcaption><strong>2023–2024</strong> Over Under Regional Championships Robot</figcaption>
+                  </figure>
+                </div>
               </div>
-            </summary>
+            </div>
+          </template>
+        </article>
+
+        <!-- 7. VEX 2022-2023 -->
+        <article class="project-card" tabindex="0" role="button" data-category="vex" data-label="VEX Robotics Competition" data-reveal>
+          <div class="card-media">
+            <img src="images/Screenshot 2026-02-05 195314.png" alt="2022-2023 Spin Up World Championships Robot"/>
+            <span class="card-category-badge">VEX 22–23</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Spin Up Competition Robot</h3>
+            <p class="card-summary">Passive ratchet motor-sharing transmission, high-inertia flywheel with Take-Back-Half velocity control (&lt;&plusmn;5 RPM), and pneumatic expansion.</p>
+            <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
+          </div>
+
+          <template class="case-study-template">
             <div class="case-study-card">
+              <figure class="drawer-hero">
+                <img src="images/Screenshot 2026-02-05 195314.png" alt="Spin Up World"/>
+                <figcaption><strong>2022–2023</strong> Spin Up World Championships Robot</figcaption>
+              </figure>
+
               <div class="top-row">
                 <div class="quadrant">
                   <h4>Game Challenge: Spin Up</h4>
@@ -764,14 +679,14 @@
                   <ul>
                     <li><strong>RPM Control:</strong> Hitting a small target from 10+ feet required maintaining constant flywheel velocity despite the energy loss from each projectile launch.</li>
                     <li><strong>Motor Efficiency:</strong> The 8-motor limit forced us to share power between subsystems (Intake/Indexer/Roller) to maximize Drivetrain torque.</li>
-                    <li><strong>Expansion:</strong> Required a mechanism to cover maximum surface area (>20 tiles) instantaneously without violating initial size constraints.</li>
+                    <li><strong>Expansion:</strong> Required a mechanism to cover maximum surface area (&gt;20 tiles) instantaneously without violating initial size constraints.</li>
                   </ul>
                 </div>
                 <div class="quadrant">
                   <h4>Iterative Development</h4>
                   <p>The robot evolved through two major architectural revisions ("Rev-1" to "Rev-2") based on competition data.</p>
                   <ul>
-                    <li><strong>Rev-1 (Curved vs. Straight):</strong> Initial testing proved that a 90° curved shooter allowed for more wheel contact time but was inconsistent. Rev-2 transitioned to a straight-shot linear flywheel for consistent release angles.</li>
+                    <li><strong>Rev-1 (Curved vs. Straight):</strong> Initial testing proved that a 90&deg; curved shooter allowed for more wheel contact time but was inconsistent. Rev-2 transitioned to a straight-shot linear flywheel for consistent release angles.</li>
                     <li><strong>Rev-2 (Motor Sharing):</strong> To upgrade from a 4-motor to a 6-motor drivetrain for pushing power, I designed a <strong>passive ratchet transmission</strong>. This allowed the intake motor to power the "Indexer" only when spinning in reverse, saving an entire motor for the drive.</li>
                   </ul>
                 </div>
@@ -800,7 +715,7 @@
                   </div>
                 </div>
 
-                <h4>Control Theory & Automation</h4>
+                <h4>Control Theory &amp; Automation</h4>
                 <div class="timeline">
                   <div class="iteration">
                     <b>Take-Back-Half (TBH) Velocity Control</b>
@@ -819,92 +734,101 @@
               </div>
 
               <div class="results-highlight">
-                <h4>Verification & Validation</h4>
+                <h4>Verification &amp; Validation</h4>
                 <p>Validated through performance at the NorCal Regional Championship and Signature Events:</p>
                 <ul>
-                  <li><strong>Accuracy:</strong> The TBH algorithm maintained flywheel variance to &lt;± 5 RPM, allowing for cross-field shots.</li>
+                  <li><strong>Accuracy:</strong> The TBH algorithm maintained flywheel variance to &lt;&plusmn; 5 RPM, allowing for cross-field shots.</li>
                   <li><strong>Awards:</strong> The team won the <strong>"Amaze Award"</strong> and <strong>Tournament Finalist</strong> at the Regional Championship, double-qualifying for the World Championship.</li>
                   <li><strong>Skills Ranking:</strong> Achieved a combined Driver/Programming Skills score of 246, ranking in the top tier of the region.</li>
                 </ul>
               </div>
-            </div>
-          </details>
 
-          <details class="project-dropdown">
-            <summary>
-              <div class="summary-content">
-                <h3>Previous Seasons (2019 - 2022)</h3>
-                <span class="view-more">View Details ▾</span>
-              </div>
-            </summary>
-            <div class="case-study-card">
-              <div class="timeline">
-                <div class="iteration">
-                  <b>2021 - 2022 (Tipping Point)</b>
-                  <span>Engineered a single motor 4 bar lift that had a high torque and could lift 2 lb mobile goals and score fast. This robot helped us get a high ranking at the state championships and make the world championships.</span>
-                </div>
-                <div class="iteration">
-                  <b>2020 - 2021 (Change Up)</b>
-                  <span>Designed a fast ball cycling intake and flywheel to pickup, store and score spherical game objects into vertical goals. Learned how to use CAD during pandemic restrictions.</span>
-                </div>
-                <div class="iteration">
-                  <b>2019 - 2020 (Tower Takeover)</b>
-                  <span>During our rookie season we tried out many different mechanism including 2 bar lifts, 4 bar lifts, Holonomic drive, Mecanum drive, and Tank drive. We created a stacking mechanism capable of manipulating 10-cube stacks and created a mechanism to prevent tipping at max extension. Season Cut short due to Covid.</span>
+              <div class="project-gallery">
+                <h4>Project Gallery: 2022–2023 Builds</h4>
+                <div class="gallery-grid">
+                  <figure>
+                    <img src="images/Screenshot 2026-02-05 195221.png" alt="Spin Up State"/>
+                    <figcaption><strong>2022–2023</strong> Spin Up State Championships Robot</figcaption>
+                  </figure>
                 </div>
               </div>
             </div>
-          </details>
-        </div>
+          </template>
+        </article>
+
+        <!-- 8. VEX PREVIOUS SEASONS -->
+        <article class="project-card" tabindex="0" role="button" data-category="vex" data-label="VEX Robotics Archive" data-reveal data-delay="60">
+          <div class="card-media">
+            <img src="images/Screenshot 2026-02-05 195939.png" alt="2021-2022 Tipping Point Regional Championships Robot"/>
+            <span class="card-category-badge">VEX 19–22</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Previous Seasons (2019–2022)</h3>
+            <p class="card-summary">Three foundational competition seasons spanning Tipping Point, Change Up, and Tower Takeover—from 4-bar lifts to holonomic drives.</p>
+            <span class="card-cta">Read Archive <span class="arrow">&rarr;</span></span>
+          </div>
+
+          <template class="case-study-template">
+            <div class="case-study-card">
+              <figure class="drawer-hero">
+                <img src="images/Screenshot 2026-02-05 195939.png" alt="Tipping Point"/>
+                <figcaption><strong>2021–2022</strong> Tipping Point Regional Championships Robot</figcaption>
+              </figure>
+
+              <div class="full-width-section">
+                <h4>Multi-Season Evolution</h4>
+                <div class="timeline">
+                  <div class="iteration">
+                    <b>2021 – 2022 (Tipping Point)</b>
+                    <span>Engineered a single motor 4-bar lift that had a high torque and could lift 2 lb mobile goals and score fast. This robot helped us get a high ranking at the state championships and make the world championships.</span>
+                  </div>
+                  <div class="iteration">
+                    <b>2020 – 2021 (Change Up)</b>
+                    <span>Designed a fast ball cycling intake and flywheel to pickup, store and score spherical game objects into vertical goals. Learned how to use CAD during pandemic restrictions.</span>
+                  </div>
+                  <div class="iteration">
+                    <b>2019 – 2020 (Tower Takeover)</b>
+                    <span>During our rookie season we tried out many different mechanisms including 2-bar lifts, 4-bar lifts, Holonomic drive, Mecanum drive, and Tank drive. We created a stacking mechanism capable of manipulating 10-cube stacks and created a mechanism to prevent tipping at max extension. Season cut short due to Covid.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
+        </article>
 
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <div id="lightbox">
-    <span id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="Expanded photo">
+  <footer class="site-footer">
+    <span>&copy; Rudra Pal</span>
+    <div class="footer-links">
+      <a href="mailto:rudrashantanupal@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/rudra-pal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER CASE STUDY DRAWER -->
+  <div id="case-study-drawer" class="drawer-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-header-meta">
+          <span class="eyebrow" id="drawer-category">Case Study</span>
+          <h2 id="drawer-title">Project Title</h2>
+        </div>
+        <button id="drawer-close" class="drawer-close" type="button" aria-label="Close case study">&times;</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
   </div>
 
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-label="Expanded image view">
+    <button id="lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img id="lightbox-img" src="" alt="Expanded photo"/>
+    <p id="lightbox-caption"></p>
+  </div>
 
-    // Function to open lightbox
-    function openLightbox(src, alt) {
-      lightboxImg.src = src;
-      lightboxImg.alt = alt;
-      lightbox.classList.add('active'); // Uses CSS opacity transition
-    }
-
-    // Function to close lightbox
-    function closeLightbox() {
-      lightbox.classList.remove('active');
-      setTimeout(() => {
-        lightboxImg.src = ''; // Clear source after fade out to save memory
-      }, 200);
-    }
-
-    // Add click listeners to figures
-    document.querySelectorAll('.gallery-grid figure').forEach(figure => {
-      figure.addEventListener('click', (e) => {
-        const img = figure.querySelector('img');
-        if (img) {
-          openLightbox(img.src, img.alt);
-        }
-      });
-    });
-
-    // Close listeners
-    lightboxClose.addEventListener('click', closeLightbox);
-    
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
-</body> 
+  <script src="script.js?v=2"></script>
+</body>
 </html>

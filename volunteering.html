@@ -4,44 +4,104 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Rudra Pal | Volunteering</title>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=2"/>
 </head>
 <body>
-  <header>
-    <h1><a href="index.html">Rudra Pal</a></h1>
-    <nav class="dropdown">
-      <button class="dropbtn">Menu ▾</button>
-      <div class="dropdown-content">
-        <a href="education.html">Education</a>
-        <a href="volunteering.html">Volunteering</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary Navigation">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Rudra Pal</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-links">Menu</button>
+
+      <div class="nav-links" id="primary-nav-links">
+        <a class="nav-link" href="index.html">Projects</a>
+        <a class="nav-link" href="education.html">Education</a>
+        <a class="nav-link active" href="volunteering.html">Volunteering</a>
       </div>
     </nav>
   </header>
 
-  <section>
-    <h2>STEM Outreach & Leadership</h2>
-    <div class="vol-card">
-      <img src="images/BP_image.png" alt="Boost Robotics">
-      <div>
-        <h3>Founder & Lead Instructor — Boost Robotics</h3>
-        <p>Taught 1000+ students from underrepresented backgrounds in STEM across 5+ countries.</p>
-      </div>
-    </div>
+  <main>
+    <section class="page-intro" data-reveal>
+      <span class="eyebrow">Community &amp; Outreach</span>
+      <h1>STEM Outreach &amp; Leadership</h1>
+      <p>Expanding access to hands-on robotics and engineering mentorship globally.</p>
+    </section>
 
-    <div class="vol-card">
-      <img src="images/GP_logo.png" alt="Girl Powered">
-      <div>
-        <h3>Lead Speaker — Girl Powered</h3>
-        <p>Led workshops for 2000+ girls and organized exhibition matches to promote gender diversity in robotics.</p>
-      </div>
-    </div>
+    <section class="stack-list" aria-label="Volunteering Experience">
+      <article class="vol-card" data-reveal>
+        <div class="logo-box">
+          <img src="images/BP_image.png" alt="Boost Robotics logo"/>
+        </div>
+        <div class="entry-content">
+          <div class="entry-header">
+            <h3>Boost Robotics</h3>
+            <span class="date-pill">1,000+ Students &bull; 5+ Countries</span>
+          </div>
+          <p class="entry-subtitle">Founder &amp; Lead Instructor</p>
+          <p>Taught 1000+ students from underrepresented backgrounds in STEM across 5+ countries.</p>
+        </div>
+      </article>
 
-    <h3>Personal Interests</h3>
-    <div class="interests" style="display: flex; justify-content: space-around; background: #b0ebff; color: rgb(0, 0, 0); padding: 2rem; border-radius: 12px; margin-top: 2rem;">
-      <div><strong>Drum Set:</strong> Self-taught Jazz Musician</div>
-      <div><strong>Puzzles:</strong> Sub-30s Speedcuber</div>
-      <div><strong>Performance:</strong> Juggling Performer</div>
+      <article class="vol-card" data-reveal data-delay="90">
+        <div class="logo-box">
+          <img src="images/GP_logo.png" alt="Girl Powered logo"/>
+        </div>
+        <div class="entry-content">
+          <div class="entry-header">
+            <h3>Girl Powered</h3>
+            <span class="date-pill">2,000+ Attendees</span>
+          </div>
+          <p class="entry-subtitle">Lead Speaker</p>
+          <p>Led workshops for 2000+ girls and organized exhibition matches to promote gender diversity in robotics.</p>
+        </div>
+      </article>
+    </section>
+
+    <section aria-label="Personal Interests">
+      <div class="section-header" data-reveal>
+        <div>
+          <span class="eyebrow">Beyond Engineering</span>
+          <h2 class="section-title">Personal Interests</h2>
+        </div>
+      </div>
+
+      <div class="interests-grid">
+        <div class="interest-card" data-reveal>
+          <span class="eyebrow">01 / Music</span>
+          <h4>Drum Set</h4>
+          <p>Self-taught Jazz Musician</p>
+        </div>
+        <div class="interest-card" data-reveal data-delay="70">
+          <span class="eyebrow">02 / Puzzles</span>
+          <h4>Speedcubing</h4>
+          <p>Sub-30s Speedcuber</p>
+        </div>
+        <div class="interest-card" data-reveal data-delay="140">
+          <span class="eyebrow">03 / Performance</span>
+          <h4>Juggling</h4>
+          <p>Juggling Performer</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; Rudra Pal</span>
+    <div class="footer-links">
+      <a href="mailto:rudrashantanupal@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/rudra-pal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
-  </section>
+  </footer>
+
+  <script src="script.js?v=2"></script>
 </body>
 </html>
