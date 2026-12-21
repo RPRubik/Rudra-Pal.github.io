@@ -51,6 +51,7 @@
           "ROS",
           "Siemens NX",
           "Flight Instrumentation",
+          "Propulsion Testing",
           "Autonomous Navigation",
           "VEX Robotics"
         ],
@@ -449,57 +450,141 @@
         <!-- 4. FLIGHT TEST THRUST STAND -->
         <article class="project-card" tabindex="0" role="button" data-category="dbf" data-label="AIAA Design Build Fly" data-reveal>
           <div class="card-media">
-            <img src="images/Carbon.png" alt="Nylon Carbon Fiber printed thrust stand assembly"/>
-            <span class="card-category-badge">AIAA DBF &bull; WIP</span>
+            <img src="images/Thrust Stand/final_test stand.jpg" alt="Top-down view of final carbon-fiber flight test thrust stand with motor, propeller, and ESP32 wiring"/>
+            <span class="card-category-badge">AIAA DBF</span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Flight Test Thrust Stand (WIP)</h3>
-            <p class="card-summary">Nylon carbon-fiber propulsion test rig isolating static thrust, torque, and RPM to empirically benchmark motor and propeller combinations.</p>
+            <h3 class="card-title">Flight Test Thrust Stand</h3>
+            <p class="card-summary">Custom 5-sensor ESP32 propulsion dynamometer built to benchmark propeller simulations and validate the open-source UAVDEX propulsion model against UIUC data within 10%.</p>
             <span class="card-cta">Read Case Study <span class="arrow">&rarr;</span></span>
           </div>
 
           <template class="case-study-template">
             <div class="case-study-card">
               <figure class="drawer-hero">
-                <img src="images/Carbon.png" alt="Carbon Fiber Print"/>
-                <figcaption><strong>Iteration 1:</strong> Print With Nylon Carbon Fiber Composite</figcaption>
+                <img src="images/Thrust Stand/final_test stand.jpg" alt="Top-down view of final wired thrust stand"/>
+                <figcaption><strong>Final Build (Top-Down View):</strong> Square-braced Nylon Carbon Fiber thrust stand wired to the ESP32 DAQ, ESC, and 8S LiPo</figcaption>
               </figure>
 
               <div class="top-row">
                 <div class="quadrant">
-                  <h4>Objective</h4>
-                  <p>To accurately measure static thrust, torque, and efficiency for various motor and blade combinations. For the 2026 competition season, we are testing the difference in data between a plastic (current) and carbon fiber (new) propeller. We are also going to use this stand in the future to test various motor and propeller combinations. The goal is to move from theoretical motor selection to empirical data validation.</p>
+                  <h4>Objective &amp; Build-vs.-Buy Motivation</h4>
+                  <p>Propeller and propulsion predictions from CFD, blade element momentum theory, and flight simulators like RealFlight often diverge sharply from physical hardware at high power. My core objective was to capture static benchmarks thrust, torque, RPM, current, and voltage to validate simulation models and guide motor/propeller selection for RPI AIAA Design/Build/Fly.</p>
+                  <p>We chose to engineer a custom stand rather than purchase a commercial rig to:</p>
+                  <ul>
+                    <li><strong>Cut Hardware Cost:</strong> Achieve high-power testing capability at a fraction of commercial dynamometer pricing.</li>
+                    <li><strong>Direct PC Data Output:</strong> Stream synchronized CSV telemetry directly over USB serial with no proprietary software locks.</li>
+                    <li><strong>Modularity &amp; Repairability:</strong> Easily add or swap sensors, replace 3D-printed structural components if damaged, and adapt mounts across motor sizes.</li>
+                  </ul>
                 </div>
                 <div class="quadrant">
-                  <h4>Technical Design</h4>
-                  <p>Designed a custom rig featuring a <strong>linear rail interface</strong> to isolate thrust vectors using a load cell, a <strong>U-shaped mount</strong> with two load cells to measure torque, and a <strong>universal motor mount</strong> to swap propulsion units quickly. We also built a custom tachometer to measure RPM and store this data on an Arduino.</p>
+                  <h4>5-Sensor ESP32 DAQ Architecture</h4>
+                  <p>The testbed integrates five primary sensors wired into an <strong>ESP32</strong> microcontroller outputting live CSV logs over serial:</p>
+                  <ul>
+                    <li><strong>3 Load Cells:</strong> One linear-rail load cell isolating axial thrust and two opposing load cells in a U-shaped mount resolving motor reaction torque.</li>
+                    <li><strong>Inline Current &amp; Voltage Sensor:</strong> Wired directly between the LiPo battery and ESC to capture power draw and battery voltage sag under load.</li>
+                    <li><strong>RPM Sensor:</strong> Wired inline between the ESC and brushless motor to track rotational speed across throttle sweeps.</li>
+                    <li><strong>External Environmental Logging:</strong> Pre- and post-run battery voltage, ambient temperature, humidity, and barometric pressure logged to compute exact air density (&rho;) for dimensionless coefficient calculations.</li>
+                  </ul>
                 </div>
               </div>
 
               <div class="full-width-section">
-                <h4>Current Progress (Iteration 1)</h4>
-                <p>I designed the assembly in CAD and utilized 3D printing for fabrication. I first printed parts in PETG to verify dimensional accuracy and fitment. Once validated, I manufactured the final load-bearing components using <strong>Nylon Carbon Fiber</strong> to ensure high rigidity under load.</p>
+                <h4>Iterative Mechanical Redesign &amp; Calibration</h4>
+                <div class="timeline">
+                  <div class="iteration">
+                    <b>Iteration 1 &amp; Torsion Discovery</b>
+                    <span>After designing the initial universal motor mount, linear shaft interface, and 3-load-cell layout in CAD and test-fitting the electronics on the first-generation stand, live sensor testing under high load revealed noticeable torsional twist across the main frame—threatening torque-cell accuracy and shaft alignment.</span>
+                  </div>
+                  <div class="iteration">
+                    <b>Iteration 2: Square-Brace Structural Redesign</b>
+                    <span>To eliminate torsional flex, I redesigned the frame in CAD with a secondary structural brace forming a square-brace geometry around the shaft and load-cell cradle. An initial test-fit print verified tight mechanical clearances and sensor seating before fabricating the final load-bearing structure in Nylon Carbon Fiber composite, dramatically stiffening the stand under full throttle torque.</span>
+                  </div>
+                  <div class="iteration">
+                    <b>5-Sensor Calibration Protocol</b>
+                    <span>Before live testing, each sensing channel was individually calibrated against trusted references:
+                      <ul>
+                        <li><strong>Thrust &amp; Load Cells:</strong> Calibrated by weighing reference masses on a precision scale and resting them directly on the load cell contact points inside the thrust stand assembly.</li>
+                        <li><strong>Voltage &amp; Current:</strong> Verified against a calibrated multimeter and power supply to eliminate shunt offset and scaling drift.</li>
+                        <li><strong>RPM:</strong> Calibrated using manufacturer datasheet unloaded motor RPM benchmarks across known supply voltages.</li>
+                      </ul>
+                    </span>
+                  </div>
+                  <div class="iteration">
+                    <b>Empirical Data Collection &amp; Applications</b>
+                    <span>I operated the stand to collect static thrust datasets—logging thrust, torque, RPM, current, voltage, and ambient conditions—across a wide range of candidate motors, propellers, and battery setups. This physical dataset was essential because manufacturer datasheets are often incomplete, public wind-tunnel databases like UIUC do not cover the exact setup we use in competition , and analytical predictions from BEMT, CFD, and flight simulators diverge significantly from physical hardware under real load and battery voltage sag. The data collected on this stand was used directly in two places:
+                      <ul>
+                        <li><strong>RPI AIAA DBF Design Reports &amp; Sizing:</strong> Grounded propulsion trade studies and verified simulated flight performance against physical hardware benchmarks when selecting the drive system for the 2026 competition aircraft.</li>
+                        <li><strong><a href="https://github.com/sammy183/UAVDEX" target="_blank" rel="noopener noreferrer">UAVDEX</a> Model Validation:</strong> Supplied the experimental static propulsion dataset used to benchmark and validate the open-source Python MDAO toolbox and its accompanying AIAA validation paper against real-world measurements.</li>
+                      </ul>
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <div class="results-highlight">
-                <h4>Next Steps: Testing Phase</h4>
-                <p>The mechanical assembly is currently complete. Over the coming semester, the project will focus on:</p>
+                <h4>Empirical Results &amp; UAVDEX Validation</h4>
                 <ul>
-                  <li><strong>Instrumentation:</strong> Wiring and calibrating the load cells and RPM sensors to the DAQ.</li>
-                  <li><strong>Data Collection:</strong> Running live-fire tests to generate thrust curves for our candidate motors and propeller systems.</li>
+                  <li><strong>Stand Accuracy vs. UIUC Benchmark:</strong> Across tested APC propellers, static thrust (C<sub>T</sub>) and power (C<sub>P</sub>) coefficients from our custom stand matched the University of Illinois (UIUC) wind-tunnel database within <strong>&lt;10%</strong> (8.90% median C<sub>T</sub> error, 6.49% median C<sub>P</sub> error), validating the mechanical redesign and calibration procedure.</li>
+                  <li><strong>Exposing BEMT Gaps &amp; Improving UAVDEX:</strong> Testing proved that standard APC BEMT tables systematically underpredict static C<sub>T</sub> (15% median error) and cause both UAVDEX's <code>SimpleRPM</code> solver and eCalc to underpredict static thrust by ~25%. Substituting experimental C<sub>T</sub> data cut <code>SimpleRPM</code> thrust error down to <strong>9.8% median</strong>, while achieving <strong>2.3% median RPM error</strong> (vs. 10.9% for eCalc) and <strong>13.6% median current error</strong>—directly informing the propulsion architecture for RPI DBF's <strong>6th-place 2026 competition aircraft</strong>.</li>
+                  <li><strong>Motor Comparison Highlights:</strong> Across 7 valid runs, the <strong>Cobra 300KV</strong> delivered ~8,200 g median static thrust (~1,400 W, ~45 A, ~7,000 RPM) with <strong>10.6 g/W</strong> peak efficiency vs. thrust (<strong>11.9 g/W</strong> vs. throttle) and captured voltage sag from 33.5 V to 30.0 V. Across 5 valid runs, the <strong>SunnySky</strong> produced ~3,850 g median thrust (~500 W, ~15.5 A, ~13,500 RPM) with <strong>10.9 g/W</strong> peak efficiency vs. thrust (<strong>10.4 g/W</strong> vs. throttle).</li>
                 </ul>
+                <p style="margin-top: 1rem;">
+                  <a href="https://github.com/sammy183/UAVDEX" target="_blank" rel="noopener noreferrer"><strong>Explore UAVDEX on GitHub &rarr;</strong></a>
+                  &nbsp;&nbsp;|&nbsp;&nbsp;
+                  <a href="https://github.com/sammy183/UAVDEX/blob/main/Validation/Validation_of_an_accessible_tool_for_component_based_MDAO_of_electric_fixed_wing_UAVs.pdf" target="_blank" rel="noopener noreferrer"><strong>Read the Validation Paper (PDF) &rarr;</strong></a>
+                </p>
               </div>
 
               <div class="project-gallery">
-                <h4>Project Gallery: Initial CAD and Prototypes</h4>
+                <h4>Hardware Evolution &amp; Wiring</h4>
                 <div class="gallery-grid">
                   <figure>
-                    <img src="images/Screenshot 2026-01-31 165118.png" alt="CAD"/>
-                    <figcaption><strong>Iteration 1:</strong> Initial CAD</figcaption>
+                    <img src="images/Thrust Stand/stand_v1_cad.png" alt="Iteration 1 initial CAD assembly"/>
+                    <figcaption><strong>Iteration 1 CAD:</strong> Initial single-frame thrust stand design</figcaption>
                   </figure>
                   <figure>
-                    <img src="images/Intital test Fit ABS.png" alt="PETG Print"/>
-                    <figcaption><strong>Iteration 1:</strong> Test Print With PETG and Electronics</figcaption>
+                    <img src="images/Thrust Stand/Intital test Fit ABS.png" alt="Iteration 1 ABS test print with electronics"/>
+                    <figcaption><strong>Iteration 1 Test Fit:</strong> ABS test print with initial electronics fitment</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/Thrust Stand/Carbon.png" alt="Iteration 1 Nylon Carbon Fiber prototype print"/>
+                    <figcaption><strong>Iteration 1 CF Nylon:</strong> First Nylon Carbon Fiber composite prototype</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/Thrust Stand/thrust test cad.webp" alt="Iteration 2 redesigned CAD with secondary square brace"/>
+                    <figcaption><strong>Iteration 2 CAD:</strong> Added secondary brace forming a closed square frame to reduce torsion</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/Thrust Stand/test stand v2 prototype.jpg" alt="Iteration 2 test fit with ESP32 perfboard and inline XT60 sensor"/>
+                    <figcaption><strong>Iteration 2 Test Fit:</strong> Redesigned frame test fit with ESP32 perfboard, 3 load-cell amps, and inline power sensor</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/Thrust Stand/thrust_stand_side_view.jpg" alt="Iteration 2 wired Nylon Carbon Fiber stand with motor, ESC, and 8S battery"/>
+                    <figcaption><strong>Iteration 2 CF Nylon:</strong> Wired Nylon Carbon Fiber build integrated with 8S LiPo, ESC, and motor</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="project-gallery">
+                <h4>Empirical Test Data: 16&Prime;–20&Prime; Propeller Sweeps</h4>
+                <div class="gallery-grid">
+                  <figure>
+                    <img src="images/Thrust Stand/Cobra_300KV_part1_performance.png" alt="Cobra 300KV performance summary graphs"/>
+                    <figcaption><strong>Cobra 300KV (1/2):</strong> Thrust, current draw, electrical power, and RPM vs. throttle across 7 valid runs</figcaption>
+                  </figure>
+
+                  <figure>
+                    <img src="images/Thrust Stand/Sunnysky_part1_performance.png" alt="SunnySky performance summary graphs"/>
+                    <figcaption><strong>SunnySky (1/2):</strong> Thrust, current draw, electrical power, and RPM vs. throttle across 5 valid runs</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/Thrust Stand/Cobra_300KV_part2_efficiency.png" alt="Cobra 300KV efficiency and power summary graphs"/>
+                    <figcaption><strong>Cobra 300KV (2/2):</strong> Propulsion efficiency (10.6 g/W peak), power vs. thrust, and battery voltage sag</figcaption>
+                  </figure>
+                  <figure>
+                    <img src="images/Thrust Stand/Sunnysky_part2_efficiency.png" alt="SunnySky efficiency and power summary graphs"/>
+                    <figcaption><strong>SunnySky (2/2):</strong> Propulsion efficiency (10.9 g/W peak), power vs. thrust, and battery voltage sag</figcaption>
                   </figure>
                 </div>
               </div>
